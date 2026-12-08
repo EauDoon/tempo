@@ -111,30 +111,18 @@ docker run --rm -p 127.0.0.1:8545:8545 ghcr.io/tempoxyz/tempo-localnet:latest
 
 #### Explore the fork
 
-The [Tempo source atlas](docs/source-atlas.html) maps selected Rust dependencies in this fork. Download the HTML file using GitHub’s **Download raw file** button and open it in a browser, or open `docs/source-atlas.html` from a checkout. Follow a reading path, inspect a crate’s direct dependencies and dependents, or export the selection as JSON. The atlas runs offline. Its source links open the exact revision on GitHub.
+Open the [Tempo source atlas](docs/source-atlas.html) from a checkout, or choose **Download raw file** on GitHub. The offline map shows which Rust crates depend on each other. Export a selection as JSON or follow a source link to the exact revision.
 
-To work on this fork:
+To build and test this fork, check the [Rust version](./Cargo.toml) and [build prerequisites](https://docs.tempo.xyz/guide/node/installation#build-from-source). Install [cargo-nextest](https://nexte.st/) for the test step.
 
 ```sh
 git clone https://github.com/EauDoon/tempo.git
 cd tempo
-```
-
-For upstream contributions, use the [Tempo repository](https://github.com/tempoxyz/tempo). Check the [workspace manifest](./Cargo.toml) for the required Rust version and the [node installation guide](https://docs.tempo.xyz/guide/node/installation#build-from-source) for build prerequisites.
-
-Build the node binary:
-
-```sh
 cargo build --locked --bin tempo
-```
-
-Run the tests with [cargo-nextest](https://nexte.st/):
-
-```sh
 cargo nextest run
 ```
 
-For a local development network, use the [loopback-bound localnet container](./docs/localnet.md). To contribute a TIP, first [configure the repository hooks](./scripts/setup-hooks.sh).
+For a local network, use the [loopback-only container](./docs/localnet.md). To contribute upstream, use [tempoxyz/tempo](https://github.com/tempoxyz/tempo). For a TIP, [configure the hooks](./scripts/setup-hooks.sh) first.
 
 ## Contributing
 
